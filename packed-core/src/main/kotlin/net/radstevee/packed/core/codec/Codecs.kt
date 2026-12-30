@@ -9,4 +9,6 @@ public object Codecs {
       colorFromFloat(1f, color.x, color.y, color.z)
     }
   public val INT_LIST: Codec<List<Int>> = Codec.withAlternative(Codec.INT.listOf(), Codec.INT, ::listOf)
+
+  public val DOUBLE_LIST: Codec<List<Double>> = Codec.withAlternative(Codec.DOUBLE.listOf(), Codec.DOUBLE, ::listOf)
 }

@@ -17,7 +17,7 @@ public class ResourcePackBuilder {
     /**
      * The format of this pack.
      */
-    public var format: Int = PackFormat.LATEST
+    public var format: Double = PackFormat.LATEST
 
     /**
      * Output directory of the Resource pack. This is where it will be saved.
