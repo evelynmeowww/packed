@@ -66,8 +66,8 @@ allprojects {
 
     repositories {
       maven {
-        name = "rad-public"
-        url = uri("https://maven.rad.vg/public")
+        name = "evelynmeow-public"
+        url = uri("https://maven.evelynmeow.com/public")
 
         credentials {
           username = System.getenv("RAD_MAVEN_USER")

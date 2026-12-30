@@ -6,7 +6,7 @@
 
 ```kts [build.gradle.kts]
 repositories {
-    maven("https://maven.radsteve.net/public")
+    maven("https://maven.evelynmeow.com/public")
 }
 
 dependencies {
@@ -19,7 +19,7 @@ dependencies {
 ```groovy [build.gradle]
 repositories {
     maven {
-        url "https://maven.radsteve.net/public"
+        url "https://maven.evelynmeow.com/public"
     }
 }
 
@@ -35,8 +35,8 @@ dependencies {
 
 <repositories>
     <repository>
-        <id>rad-public</id>
-        <url>https://maven.radsteve.net/public</url>
+        <id>evelynmeow-public</id>
+        <url>https://maven.evelynmeow.com/public</url>
     </repository>
 </repositories>
 

@@ -1,7 +1,7 @@
 # packed
 Packed is a library for compiling Minecraft resource packs using Kotlin.
 
-🔗 **[Documentation](https://packed.radsteve.net/)**
+🔗 **[Documentation](https://packed.evelynmeow.com/)**
 
 ## TODO
 
