@@ -18,9 +18,9 @@ import net.radstevee.packed.core.codec.nullableFieldOf
  * ```
  */
 public data class Pack(
-  val packFormat: Int,
-  val minFormat: Int?,
-  val maxFormat: Int?,
+  val packFormat: Double,
+  val minFormat: Double?,
+  val maxFormat: Double?,
   val supportedFormats: SupportedFormats?,
   val description: String?,
 ) {
@@ -28,13 +28,13 @@ public data class Pack(
     public val CODEC: Codec<Pack> = RecordCodecBuilder.create { instance ->
       instance
         .group(
-          Codec.INT
+          Codec.DOUBLE
             .fieldOf("pack_format")
             .forGetter(Pack::packFormat),
-          Codec.INT
+          Codec.DOUBLE
             .nullableFieldOf("min_format")
             .forGetter(Pack::minFormat),
-          Codec.INT
+          Codec.DOUBLE
             .nullableFieldOf("max_format")
             .forGetter(Pack::maxFormat),
           SupportedFormats.CODEC
@@ -53,22 +53,22 @@ public data class Pack(
  * Supported formats/versions for the resource pack.
  */
 public data class SupportedFormats(
-  val minInclusive: Int,
-  val maxInclusive: Int,
+  val minInclusive: Double,
+  val maxInclusive: Double,
 ) {
   public companion object {
     public val FORMATS_CODEC: Codec<SupportedFormats> = RecordCodecBuilder.create { instance ->
       instance
         .group(
-          Codec.INT
+          Codec.DOUBLE
             .fieldOf("min_inclusive")
             .forGetter(SupportedFormats::minInclusive),
-          Codec.INT
+          Codec.DOUBLE
             .fieldOf("max_inclusive")
             .forGetter(SupportedFormats::maxInclusive),
         ).apply(instance, ::SupportedFormats)
     }
-    public val CODEC: Codec<SupportedFormats> = Codec.withAlternative(FORMATS_CODEC, Codecs.INT_LIST) { formats ->
+    public val CODEC: Codec<SupportedFormats> = Codec.withAlternative(FORMATS_CODEC, Codecs.DOUBLE_LIST) { formats ->
       val min = formats.min()
       val max = formats.max()
 
@@ -125,7 +125,7 @@ public data class ResourcePackMeta(
      * Creates a default resource pack meta from a format and description
      */
     public fun create(
-      format: Int,
+      format: Double,
       description: String?,
     ): ResourcePackMeta {
       val minMax = if (format >= PackFormat.V1_21_9_TO_1_21_10) format else null
